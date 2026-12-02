@@ -1,0 +1,12 @@
+{
+  "description": "Edit .tcpdf PDF templates in a GUI designer and create PDFs with PHP (TCPDF + FPDI) — VS Code / Cursor",
+  "editor.displayName": "TCPDF Template Designer",
+  "command.new": "Create a New TCPDF Template",
+  "command.openDesigner": "Open in Designer",
+  "command.openAsText": "Open as JSON (Text)",
+  "command.exportPdf": "Export PDF (TCPDF)",
+  "command.checkPhp": "Check PHP and TCPDF",
+  "config.phpPath": "PHP executable used to create PDFs (PHP 8.1 or later). `php` is searched in PATH and the usual install folders.",
+  "config.cliPath": "Path of `tcpdf-template` (the CLI of the composer package `choosechoicenet/tcpdf-template`). Empty = the workspace's `vendor/choosechoicenet/tcpdf-template/bin/tcpdf-template` when it exists, otherwise the copy bundled with the extension.",
+  "config.fonts": "TrueType fonts used for PDFs, e.g. `{\"gothic\": \"fonts/Gothic.ttf\", \"gothicBold\": \"…\", \"mincho\": \"…\", \"custom\": {\"Meiryo\": {\"regular\": \"…\"}}}` (relative to the first workspace folder). Empty = the bundled BIZ UDPGothic / BIZ UDPMincho."
+}

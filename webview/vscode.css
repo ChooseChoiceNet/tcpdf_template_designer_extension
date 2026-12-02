@@ -1,0 +1,57 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: var(--vscode-editor-background);
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+}
+
+/* Follow the VS Code / Cursor theme colors */
+.pjd-root.is-vscode {
+  --pjd-bg: var(--vscode-editor-background);
+  --pjd-panel: var(--vscode-sideBar-background, var(--vscode-editor-background));
+  --pjd-panel-alt: var(--vscode-editorWidget-background, var(--vscode-sideBar-background));
+  --pjd-stage: var(--vscode-editorGroup-emptyBackground, var(--vscode-panel-background, #888));
+  --pjd-text: var(--vscode-foreground);
+  --pjd-muted: var(--vscode-descriptionForeground);
+  --pjd-border: var(--vscode-panel-border, var(--vscode-widget-border, rgba(128, 128, 128, 0.35)));
+  --pjd-accent: var(--vscode-button-background);
+  --pjd-accent-text: var(--vscode-button-foreground);
+  --pjd-accent-soft: var(--vscode-list-hoverBackground);
+  /* focusBorder is white / transparent in some themes, so the selection color does not follow the theme */
+  --pjd-danger: var(--vscode-errorForeground);
+  --pjd-font: var(--vscode-font-family);
+  border: none;
+  border-radius: 0;
+  height: 100%;
+  font-size: var(--vscode-font-size, 13px);
+}
+.pjd-root.is-vscode .pjd-input,
+.pjd-root.is-vscode .pjd-num input,
+.pjd-root.is-vscode .pjd-array td input {
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border-color: var(--vscode-input-border, var(--pjd-border));
+}
+
+.vs-loading,
+.vs-error {
+  padding: 24px;
+}
+.vs-error pre {
+  white-space: pre-wrap;
+  color: var(--vscode-errorForeground);
+}
+.vs-error button {
+  padding: 6px 12px;
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}

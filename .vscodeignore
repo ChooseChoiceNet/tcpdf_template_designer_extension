@@ -1,0 +1,10 @@
+src/**
+webview/**
+node_modules/**
+dist-vsix/**
+build.mjs
+tsconfig.json
+**/*.map
+dev/**
+README*.md
+!README.md

@@ -1,0 +1,81 @@
+{
+  "name": "tcpdf-template-designer",
+  "displayName": "TCPDF Template Designer (.tcpdf)",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "pdfjs-template",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Visualization", "Other"],
+  "keywords": ["pdf", "template", "report", "designer", "tcpdf", "fpdi", "php"],
+  "main": "./dist/extension.cjs",
+  "l10n": "./l10n",
+  "activationEvents": [],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "tcpdfTemplate.designer",
+        "displayName": "%editor.displayName%",
+        "selector": [{ "filenamePattern": "*.tcpdf" }],
+        "priority": "default"
+      }
+    ],
+    "languages": [
+      {
+        "id": "json",
+        "extensions": [".tcpdf"]
+      }
+    ],
+    "configuration": {
+      "title": "TCPDF Template Designer",
+      "properties": {
+        "tcpdfTemplate.phpPath": {
+          "type": "string",
+          "default": "php",
+          "markdownDescription": "%config.phpPath%"
+        },
+        "tcpdfTemplate.cliPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.cliPath%"
+        },
+        "tcpdfTemplate.fonts": {
+          "type": "object",
+          "default": {},
+          "markdownDescription": "%config.fonts%"
+        }
+      }
+    },
+    "commands": [
+      { "command": "tcpdfTemplate.new", "title": "%command.new%", "category": "TCPDF Template" },
+      { "command": "tcpdfTemplate.openDesigner", "title": "%command.openDesigner%", "category": "TCPDF Template", "icon": "$(layout)" },
+      { "command": "tcpdfTemplate.openAsText", "title": "%command.openAsText%", "category": "TCPDF Template", "icon": "$(json)" },
+      { "command": "tcpdfTemplate.exportPdf", "title": "%command.exportPdf%", "category": "TCPDF Template", "icon": "$(file-pdf)" },
+      { "command": "tcpdfTemplate.checkPhp", "title": "%command.checkPhp%", "category": "TCPDF Template" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "tcpdfTemplate.openDesigner", "when": "resourceExtname == .tcpdf", "group": "navigation@1" },
+        { "command": "tcpdfTemplate.exportPdf", "when": "resourceExtname == .tcpdf", "group": "navigation@2" },
+        { "command": "tcpdfTemplate.new", "when": "explorerResourceIsFolder", "group": "navigation@9" }
+      ],
+      "editor/title": [
+        { "command": "tcpdfTemplate.openDesigner", "when": "resourceExtname == .tcpdf && activeEditor == workbench.editors.files.textFileEditor", "group": "navigation" },
+        { "command": "tcpdfTemplate.openAsText", "when": "activeCustomEditorId == tcpdfTemplate.designer", "group": "navigation" },
+        { "command": "tcpdfTemplate.exportPdf", "when": "activeCustomEditorId == tcpdfTemplate.designer", "group": "navigation" }
+      ],
+      "commandPalette": [
+        { "command": "tcpdfTemplate.openDesigner", "when": "resourceExtname == .tcpdf" },
+        { "command": "tcpdfTemplate.openAsText", "when": "activeCustomEditorId == tcpdfTemplate.designer" },
+        { "command": "tcpdfTemplate.exportPdf", "when": "resourceExtname == .tcpdf || activeCustomEditorId == tcpdfTemplate.designer" }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node build.mjs && npx @vscode/vsce package --no-dependencies --allow-missing-repository --skip-license --no-rewrite-relative-links -o dist-vsix/"
+  }
+}
