@@ -21,5 +21,16 @@
   "setting": "設定",
   "workspace (composer)": "ワークスペース（composer）",
   "bundled": "拡張に同梱",
-  "Open Settings": "設定を開く"
+  "Open Settings": "設定を開く",
+  "Could not check for updates: {0}": "更新を確認できません: {0}",
+  "{0} {1} is the latest version": "{0} {1} は最新です",
+  "Update": "更新する",
+  "Release Notes": "リリースノート",
+  "Skip This Version": "このバージョンをスキップ",
+  "{0} {1} is available (installed: {2})": "{0} の新しいバージョン {1} があります（今のバージョン: {2}）",
+  "Updating {0} to {1}…": "{0} を {1} に更新しています…",
+  "Open Releases": "リリースを開く",
+  "Could not update: {0}": "更新できません: {0}",
+  "Reload Window": "ウィンドウを再読み込み",
+  "Updated {0} to {1}. Reload the window to use it.": "{0} を {1} に更新しました。ウィンドウを再読み込みすると使えます。"
 }

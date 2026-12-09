@@ -11,9 +11,13 @@ Opening a `.tcpdf` file starts a GUI designer that edits the template directly. 
 
 Run "TCPDF Template: Check PHP and TCPDF" to see which PHP / TCPDF / FPDI are used.
 
+## Updates
+
+The extension checks GitHub Releases once a day and offers to update itself ("TCPDF Template: Check for Updates" checks at any time; `tcpdfTemplate.autoUpdate: false` stops the daily check).
+
 ## Settings
 
-`tcpdfTemplate.phpPath`, `tcpdfTemplate.cliPath`, `tcpdfTemplate.fonts` (TrueType files; default: the bundled BIZ UDPGothic / BIZ UDPMincho).
+`tcpdfTemplate.autoUpdate`, `tcpdfTemplate.phpPath`, `tcpdfTemplate.cliPath`, `tcpdfTemplate.fonts` (TrueType files; default: the bundled BIZ UDPGothic / BIZ UDPMincho).
 
 ## Development
 

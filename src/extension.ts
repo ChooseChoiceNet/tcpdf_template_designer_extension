@@ -3,6 +3,7 @@ import * as path from 'node:path'
 import * as vscode from 'vscode'
 import { displayFonts, phpInfo, renderWithPhp } from './php'
 import type { InitData, ToExtension, ToWebview } from './protocol'
+import { registerSelfUpdate } from './selfUpdate'
 import { listSystemFonts, loadSystemFont } from './systemFonts'
 
 const VIEW_TYPE = 'tcpdfTemplate.designer'
@@ -268,6 +269,7 @@ async function checkPhp(ctx: vscode.ExtensionContext) {
 }
 
 export function activate(ctx: vscode.ExtensionContext) {
+  registerSelfUpdate(ctx, { repo: 'ChooseChoiceNet/tcpdf_template_designer_extension', section: 'tcpdfTemplate', command: 'tcpdfTemplate.checkForUpdates' })
   ctx.subscriptions.push(
     vscode.window.registerCustomEditorProvider(VIEW_TYPE, new DesignerProvider(ctx), {
       webviewOptions: { retainContextWhenHidden: true },

@@ -13,7 +13,7 @@
   "keywords": ["pdf", "template", "report", "designer", "tcpdf", "fpdi", "php"],
   "main": "./dist/extension.cjs",
   "l10n": "./l10n",
-  "activationEvents": [],
+  "activationEvents": ["onStartupFinished"],
   "contributes": {
     "customEditors": [
       {
@@ -32,6 +32,11 @@
     "configuration": {
       "title": "TCPDF Template Designer",
       "properties": {
+        "tcpdfTemplate.autoUpdate": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.autoUpdate%"
+        },
         "tcpdfTemplate.phpPath": {
           "type": "string",
           "default": "php",
@@ -54,6 +59,7 @@
       { "command": "tcpdfTemplate.openDesigner", "title": "%command.openDesigner%", "category": "TCPDF Template", "icon": "$(layout)" },
       { "command": "tcpdfTemplate.openAsText", "title": "%command.openAsText%", "category": "TCPDF Template", "icon": "$(json)" },
       { "command": "tcpdfTemplate.exportPdf", "title": "%command.exportPdf%", "category": "TCPDF Template", "icon": "$(file-pdf)" },
+      { "command": "tcpdfTemplate.checkForUpdates", "title": "%command.checkForUpdates%", "category": "TCPDF Template" },
       { "command": "tcpdfTemplate.checkPhp", "title": "%command.checkPhp%", "category": "TCPDF Template" }
     ],
     "menus": {

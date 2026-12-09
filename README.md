@@ -25,10 +25,21 @@ JavaScript（pdf-lib）で PDF を作る版は [PDF Template Designer 拡張（.
 code --install-extension tcpdf-template-designer-0.1.2.vsix     # Cursor は cursor --install-extension
 ```
 
+### 更新
+
+2 回目からは、拡張が自分で更新します。
+
+- 1 日に 1 回、起動したときに GitHub の Releases に新しいバージョンがないかを確かめます
+- 新しいバージョンがあれば通知が出ます。「更新する」を押すと `.vsix` をダウンロードして入れ直します
+- 入れ直したあと、ウィンドウを再読み込みすると新しいバージョンになります
+- コマンドパレットの「TCPDF Template: 更新を確認」で、いつでも確かめられます
+- 自動で確かめないようにするには、設定 `tcpdfTemplate.autoUpdate` を `false` にします
+
 ## 設定
 
 | 設定 | 説明 |
 | --- | --- |
+| `tcpdfTemplate.autoUpdate` | 1 日に 1 回、GitHub の Releases で新しいバージョンを確かめる（既定 `true`） |
 | `tcpdfTemplate.phpPath` | PHP の実行ファイル（既定 `php`。見つからなければ Homebrew などの一般的な場所も探す） |
 | `tcpdfTemplate.cliPath` | `tcpdf-template` CLI のパス（空 = ワークスペースの vendor → 同梱の順） |
 | `tcpdfTemplate.fonts` | PDF に使うフォント（`{"gothic": "fonts/a.ttf", "gothicBold": …, "mincho": …, "custom": {"名前": {"regular": …}}}`、最初のワークスペースフォルダーからの相対パス）。空 = 同梱の BIZ UDPゴシック / BIZ UDP明朝 |

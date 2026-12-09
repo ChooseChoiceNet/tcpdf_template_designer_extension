@@ -8,5 +8,7 @@
   "command.checkPhp": "Check PHP and TCPDF",
   "config.phpPath": "PHP executable used to create PDFs (PHP 8.1 or later). `php` is searched in PATH and the usual install folders.",
   "config.cliPath": "Path of `tcpdf-template` (the CLI of the composer package `choosechoicenet/tcpdf-template`). Empty = the workspace's `vendor/choosechoicenet/tcpdf-template/bin/tcpdf-template` when it exists, otherwise the copy bundled with the extension.",
-  "config.fonts": "TrueType fonts used for PDFs, e.g. `{\"gothic\": \"fonts/Gothic.ttf\", \"gothicBold\": \"…\", \"mincho\": \"…\", \"custom\": {\"Meiryo\": {\"regular\": \"…\"}}}` (relative to the first workspace folder). Empty = the bundled BIZ UDPGothic / BIZ UDPMincho."
+  "config.fonts": "TrueType fonts used for PDFs, e.g. `{\"gothic\": \"fonts/Gothic.ttf\", \"gothicBold\": \"…\", \"mincho\": \"…\", \"custom\": {\"Meiryo\": {\"regular\": \"…\"}}}` (relative to the first workspace folder). Empty = the bundled BIZ UDPGothic / BIZ UDPMincho.",
+  "command.checkForUpdates": "Check for Updates",
+  "config.autoUpdate": "Check GitHub Releases for a new version once a day and offer to update (the extension is installed from a `.vsix`, so VS Code / Cursor cannot update it). `Check for Updates` in the command palette checks at any time."
 }

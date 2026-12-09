@@ -8,5 +8,7 @@
   "command.checkPhp": "PHP と TCPDF を確認",
   "config.phpPath": "PDF の作成に使う PHP の実行ファイル（PHP 8.1 以降）。`php` は PATH と一般的なインストール先から探します。",
   "config.cliPath": "`tcpdf-template`（composer パッケージ `choosechoicenet/tcpdf-template` の CLI）のパス。空欄 = ワークスペースに `vendor/choosechoicenet/tcpdf-template/bin/tcpdf-template` があればそれ、無ければ拡張に同梱したもの。",
-  "config.fonts": "PDF に使う TrueType フォント。例: `{\"gothic\": \"fonts/Gothic.ttf\", \"gothicBold\": \"…\", \"mincho\": \"…\", \"custom\": {\"Meiryo\": {\"regular\": \"…\"}}}`（最初のワークスペースフォルダーからの相対パス）。空 = 同梱の BIZ UDPゴシック / BIZ UDP明朝。"
+  "config.fonts": "PDF に使う TrueType フォント。例: `{\"gothic\": \"fonts/Gothic.ttf\", \"gothicBold\": \"…\", \"mincho\": \"…\", \"custom\": {\"Meiryo\": {\"regular\": \"…\"}}}`（最初のワークスペースフォルダーからの相対パス）。空 = 同梱の BIZ UDPゴシック / BIZ UDP明朝。",
+  "command.checkForUpdates": "更新を確認",
+  "config.autoUpdate": "1 日に 1 回、GitHub のリリースに新しいバージョンがないかを確かめ、あれば更新を勧める（`.vsix` から入れた拡張は VS Code / Cursor が更新しないため）。コマンドパレットの「更新を確認」でいつでも確かめられる。"
 }
