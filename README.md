@@ -22,7 +22,7 @@ JavaScript（pdf-lib）で PDF を作る版は [PDF Template Designer 拡張（.
 [Releases](https://github.com/ChooseChoiceNet/tcpdf_template_designer_extension/releases) の `.vsix` を入れます。
 
 ```bash
-code --install-extension tcpdf-template-designer-0.1.1.vsix     # Cursor は cursor --install-extension
+code --install-extension tcpdf-template-designer-0.1.2.vsix     # Cursor は cursor --install-extension
 ```
 
 ## 設定
