@@ -3,6 +3,7 @@
  * VS Code / Cursor cannot update it. It checks the latest release itself (once a day at startup, or with
  * the "Check for Updates" command), and on the user's word downloads the .vsix and installs it.
  */
+import { createHash } from 'node:crypto'
 import * as vscode from 'vscode'
 
 export interface SelfUpdateOptions {
@@ -19,7 +20,8 @@ interface Release {
   html_url: string
   draft: boolean
   prerelease: boolean
-  assets: { name: string; browser_download_url: string }[]
+  /** digest = "sha256:<hex>", computed by GitHub when the file was uploaded */
+  assets: { name: string; browser_download_url: string; digest?: string | null }[]
 }
 
 const DAY = 24 * 60 * 60 * 1000
@@ -62,7 +64,7 @@ async function checkForUpdates(ctx: vscode.ExtensionContext, o: SelfUpdateOption
   await ctx.globalState.update(LAST_CHECK, Date.now())
 
   const latest = release.tag_name.replace(/^v/i, '')
-  const vsix = release.assets.find((a) => a.name === `${pkg.name}-${latest}.vsix`) ?? release.assets.find((a) => a.name.endsWith('.vsix'))
+  const vsix = release.assets.find((a) => a.name === `${pkg.name}-${latest}.vsix`)
   if (release.draft || release.prerelease || !vsix || !isNewer(latest, pkg.version)) {
     if (manual) void vscode.window.showInformationMessage(vscode.l10n.t('{0} {1} is the latest version', title, pkg.version))
     return
@@ -88,10 +90,14 @@ async function checkForUpdates(ctx: vscode.ExtensionContext, o: SelfUpdateOption
       async () => {
         const res = await fetch(vsix.browser_download_url, { headers: { 'User-Agent': `${pkg.name}-update-check` } })
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        const bytes = new Uint8Array(await res.arrayBuffer())
+        if (vsix.digest !== `sha256:${createHash('sha256').update(bytes).digest('hex')}`) {
+          throw new Error(vscode.l10n.t('The downloaded file does not match the checksum of the release'))
+        }
         const dir = ctx.globalStorageUri
         await vscode.workspace.fs.createDirectory(dir)
         const file = vscode.Uri.joinPath(dir, vsix.name)
-        await vscode.workspace.fs.writeFile(file, new Uint8Array(await res.arrayBuffer()))
+        await vscode.workspace.fs.writeFile(file, bytes)
         try {
           await vscode.commands.executeCommand('workbench.extensions.installExtension', file)
         } finally {
