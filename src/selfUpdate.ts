@@ -3,7 +3,11 @@
  * VS Code / Cursor cannot update it. It checks the latest release itself (once a day at startup, or with
  * the "Check for Updates" command), and on the user's word downloads the .vsix and installs it.
  */
+import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import { access, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import * as vscode from 'vscode'
 
 export interface SelfUpdateOptions {
@@ -94,14 +98,15 @@ async function checkForUpdates(ctx: vscode.ExtensionContext, o: SelfUpdateOption
         if (vsix.digest !== `sha256:${createHash('sha256').update(bytes).digest('hex')}`) {
           throw new Error(vscode.l10n.t('The downloaded file does not match the checksum of the release'))
         }
-        const dir = ctx.globalStorageUri
-        await vscode.workspace.fs.createDirectory(dir)
-        const file = vscode.Uri.joinPath(dir, vsix.name)
-        await vscode.workspace.fs.writeFile(file, bytes)
+        // A plain file on disk: the install command takes only a file: URI ("No Servers" otherwise),
+        // and globalStorageUri is not one in every editor (Cursor).
+        const dir = await mkdtemp(join(tmpdir(), `${pkg.name}-update-`))
+        const file = join(dir, vsix.name)
+        await writeFile(file, bytes)
         try {
-          await vscode.commands.executeCommand('workbench.extensions.installExtension', file)
+          await installVsix(file)
         } finally {
-          void vscode.workspace.fs.delete(file).then(undefined, () => undefined)
+          void rm(dir, { recursive: true, force: true }).catch(() => undefined)
         }
       },
     )
@@ -114,4 +119,61 @@ async function checkForUpdates(ctx: vscode.ExtensionContext, o: SelfUpdateOption
   const reload = vscode.l10n.t('Reload Window')
   const ans = await vscode.window.showInformationMessage(vscode.l10n.t('Updated {0} to {1}. Reload the window to use it.', title, latest), reload)
   if (ans === reload) void vscode.commands.executeCommand('workbench.action.reloadWindow')
+}
+
+export type InstallMethod = 'command' | 'cli'
+
+/**
+ * Installs a .vsix file, trying each way in turn so that one editor's quirk does not stop the update:
+ *   command … the editor's own install command (VS Code, Cursor)
+ *   cli     … the editor's command line ("code --install-extension"), should the command refuse the file
+ * Throws with the reason of every way when none worked. cliArgs go to the command line (the test gives it
+ * its own folders there).
+ */
+export async function installVsix(file: string, methods: InstallMethod[] = ['command', 'cli'], cliArgs: string[] = []): Promise<InstallMethod> {
+  const errors: string[] = []
+  for (const m of methods) {
+    try {
+      if (m === 'command') await vscode.commands.executeCommand('workbench.extensions.installExtension', vscode.Uri.file(file))
+      else await installWithCli(file, cliArgs)
+      return m
+    } catch (e) {
+      errors.push(`${m}: ${e instanceof Error ? e.message : String(e)}`)
+    }
+  }
+  throw new Error(errors.join(' / '))
+}
+
+/** The editor's command line ("code", or Cursor's "cursor"), found next to the running editor */
+async function findCli(): Promise<string> {
+  const win = process.platform === 'win32'
+  const names = win ? ['code.cmd', 'cursor.cmd'] : ['code', 'cursor']
+  // appRoot is .../resources/app; macOS and Linux keep bin/ inside it, Windows two folders up
+  for (const dir of [join(vscode.env.appRoot, 'bin'), join(vscode.env.appRoot, '..', '..', 'bin')]) {
+    for (const n of names) {
+      const p = join(dir, n)
+      try {
+        await access(p)
+        return p
+      } catch {
+        // next
+      }
+    }
+  }
+  throw new Error(`no command line in ${vscode.env.appRoot}`)
+}
+
+async function installWithCli(file: string, extra: string[]): Promise<void> {
+  const cli = await findCli()
+  const win = process.platform === 'win32'
+  // A .cmd runs only through the shell, which then needs the paths quoted
+  const q = (s: string) => (win ? `"${s}"` : s)
+  await new Promise<void>((resolve, reject) => {
+    execFile(q(cli), [...extra.map(q), '--install-extension', q(file), '--force'], { shell: win, timeout: 120_000 }, (err, stdout, stderr) => {
+      if (err) reject(new Error(`${err.message.split('\n')[0]} ${String(stderr).trim()}`.trim()))
+      // It reports "Failed Installing Extensions" with some versions still ending well
+      else if (/\bfailed\b/i.test(String(stdout))) reject(new Error(String(stdout).trim()))
+      else resolve()
+    })
+  })
 }

@@ -56,6 +56,25 @@ node packages/tcpdf-template-vscode/build.mjs                   # dist/ を作�
 cd packages/tcpdf-template-vscode && npm run package           # dist-vsix/ に .vsix を作る
 ```
 
+### リリース前の確認（自動更新のテスト）
+
+`.vsix` を作ったら、GitHub に公開する前に必ず次を実行します。
+公開した版の更新処理が壊れていると、その版の利用者は自動では上がれなくなるためです。
+
+```bash
+npm run update-test -- packages/tcpdf-template-vscode
+```
+
+- インストールされている Cursor と VS Code を、専用の一時フォルダで起動します（普段の設定や拡張には触れません）
+- `dist-vsix/` のいちばん新しい `.vsix` を、更新処理（`src/selfUpdate.ts` の `installVsix`）で入れられるかを確かめます
+- 最後に「✔ どのエディタでも更新できます」と出れば公開して構いません。「✖」なら公開しないでください
+- Claude Code などのサンドボックスの中ではエディタを起動できません。サンドボックスの外で実行してください
+
+公開するときは、次の 2 つも守ります（今まで出した版の更新処理が、これを前提にしています）。
+
+- タグは `v<version>`、ファイル名は `tcpdf-template-designer-<version>.vsix`
+- `.vsix` は GitHub の Releases にファイルとして上げる（GitHub が SHA-256 を付け、更新処理がそれと照らし合わせます）
+
 ## ライセンス
 
 [Apache License 2.0](./LICENSE)。同梱物: TCPDF（LGPL-3.0）、FPDI（MIT）、BIZ UDP フォント（SIL OFL 1.1）、pdf.js（Apache-2.0）、React（MIT）など。
