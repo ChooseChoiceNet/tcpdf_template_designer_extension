@@ -25,18 +25,15 @@ body {
   --pjd-accent-soft: var(--vscode-list-hoverBackground);
   /* focusBorder is white / transparent in some themes, so the selection color does not follow the theme */
   --pjd-danger: var(--vscode-errorForeground);
+  --pjd-input-bg: var(--vscode-input-background);
+  --pjd-input-cell: var(--vscode-input-background);
+  --pjd-input-text: var(--vscode-input-foreground);
+  --pjd-input-border: var(--vscode-input-border, var(--pjd-border));
   --pjd-font: var(--vscode-font-family);
   border: none;
   border-radius: 0;
   height: 100%;
   font-size: var(--vscode-font-size, 13px);
-}
-.pjd-root.is-vscode .pjd-input,
-.pjd-root.is-vscode .pjd-num input,
-.pjd-root.is-vscode .pjd-array td input {
-  background: var(--vscode-input-background);
-  color: var(--vscode-input-foreground);
-  border-color: var(--vscode-input-border, var(--pjd-border));
 }
 
 .vs-loading,
